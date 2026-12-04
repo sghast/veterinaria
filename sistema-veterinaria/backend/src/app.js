@@ -16,7 +16,7 @@ app.use(express.json());
 //Ruta de prueba
 app.get("/", (req, res) => {
     res.json({
-        mensaje: "API SmartVET funcionando correctamente por Haziel Moncayo"
+        mensaje: "API SmartVET funcionando correctamente por Alan Reyes"
     });
 });
 

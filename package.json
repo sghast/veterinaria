@@ -1,0 +1,10 @@
+{
+  "name": "sistema-veterinaria",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix sistema-veterinaria/backend && npm install --prefix sistema-veterinaria/frontend",
+    "dev": "npm --prefix sistema-veterinaria/frontend run dev --",
+    "dev:backend": "npm --prefix sistema-veterinaria/backend run dev",
+    "build": "npm --prefix sistema-veterinaria/frontend run build"
+  }
+}
