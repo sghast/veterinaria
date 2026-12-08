@@ -5,7 +5,7 @@ export default function Panel() {
   return (
 
 
-    <div className="min-h-screen bg-gray-100">
+    <div className="bg-gray-100">
 
 
       <h1 className='font-black text-2xl text-gray-500'>Métricas generales</h1>

@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 import useAuth from "../hooks/useAuth";
 
-const ProtectedRoute = () => {
+const ProtectedRoute = ({ children }) => {
   const { autenticado } = useAuth();
   const location = useLocation();
 
@@ -15,7 +15,7 @@ const ProtectedRoute = () => {
     );
   }
 
-  return <Outlet />;
+  return children ?? <Outlet />;
 };
 
 export default ProtectedRoute;
