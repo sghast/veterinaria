@@ -1,35 +1,42 @@
+
 import { useState } from "react"
 import { MdVisibility, MdVisibilityOff } from "react-icons/md"
-//Agregar useNavigate y useLocation
+
+// MODIFICADO 1: Agregar useNavigate y useLocation
 import { Link, useNavigate, useLocation } from "react-router"
-//Importar el Custom Hook
+
+// NUEVO 2: Importar el Custom Hook
 import useAuth from "../hooks/useAuth"
 
 const Login = () => {
 
     const [showPassword, setShowPassword] = useState(false);
 
-    // Hooks de navegación y autenticación
+    // NUEVO 3: Hooks de navegación y autenticación
     const navigate = useNavigate();
     const location = useLocation();
     const { login } = useAuth();
 
-    // Estados del formulario
+    // NUEVO 4: Estados del formulario
     const [correo, setCorreo] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [cargando, setCargando] = useState(false);
 
-    // Función para iniciar sesión
+    // NUEVO 5: Función para iniciar sesión
     const manejarLogin = async (e) => {
+
         e.preventDefault();
 
         setError("");
         setCargando(true);
+
         try {
 
             await login(correo, password);
+
             const destino = location.state?.from || "/dashboard";
+
             navigate(destino, { replace: true });
 
         } catch (error) {
@@ -42,6 +49,7 @@ const Login = () => {
         } finally {
 
             setCargando(false);
+
         }
     };
 
@@ -59,14 +67,14 @@ const Login = () => {
 
                     <p className="text-gray-400 text-center my-4">Por favor ingresa tus datos</p>
 
-                    {/* MODIFICADO: Agregar onSubmit */}
+                    {/* MODIFICADO 6: Agregar onSubmit */}
                     <form onSubmit={manejarLogin}>
 
                         {/* Campo Correo */}
                         <div className="mb-3">
                             <label className="block text-sm font-semibold mb-1">Correo electrónico</label>
 
-                            {/* MODIFICADO: Controlar el correo */}
+                            {/* MODIFICADO 7: Controlar el correo */}
                             <input
                                 type="email"
                                 name="correo"
@@ -85,7 +93,7 @@ const Login = () => {
 
                             <div className="relative">
 
-                                {/* MODIFICADO: Controlar la contraseña */}
+                                {/* MODIFICADO 8: Controlar la contraseña */}
                                 <input
                                     type={showPassword ? "text" : "password"}
                                     name="password"
@@ -107,18 +115,18 @@ const Login = () => {
                             </div>
                         </div>
 
-                        {/* Mostrar mensajes de error */}
+                        {/* NUEVO 9: Mostrar mensajes de error */}
                         {error && (
                             <p role="alert" className="text-red-600 text-sm my-3">
                                 {error}
                             </p>
                         )}
 
-                        {/* MODIFICADO: Reemplazar Link por button */}
+                        {/* MODIFICADO 10: Reemplazar Link por button */}
                         <button
                             type="submit"
                             disabled={cargando}
-                            className="block w-full py-2 text-center bg-gray-500 text-white rounded-xl hover:bg-gray-900 duration-300"
+                            className="block w-full py-2 text-center bg-gray-500 text-white rounded-xl hover:bg-gray-900 duration-300 disabled:opacity-50"
                         >
                             {cargando ? "Iniciando sesión..." : "Iniciar sesión"}
                         </button>
@@ -133,7 +141,7 @@ const Login = () => {
                     </div>
 
                     {/* Botón Google */}
-                    <button className="w-full mt-5 flex items-center justify-center border py-2 rounded-xl text-sm hover:bg-black hover:text-white duration-300">
+                    <button className="w-full mt-5 flex items-center justify-center border py-2 rounded-xl text-sm hover:bg-black hover:text-white">
                         <img className="w-5 mr-2" src="https://cdn-icons-png.flaticon.com/512/281/281764.png" />
                         Sign in with Google
                     </button>
