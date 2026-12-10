@@ -1,15 +1,34 @@
+import { useEffect, useState } from 'react'
 import CardPassword from '../components/profile/CardPassword'
 import { CardProfile } from '../components/profile/CardProfile'
 import FormProfile from '../components/profile/FormProfile'
-
+import useAuth from '../hooks/useAuth'
+import { obtenerPerfil } from '../services/authService'
 
 const Profile = () => {
+    const [error, setError] = useState('')
+    const { actualizarUsuario } = useAuth()
 
     const fecha = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+
+    useEffect(() => {
+        const cargarPerfil = async () => {
+            try {
+                const respuesta = await obtenerPerfil()
+                actualizarUsuario(respuesta.usuario)
+            } catch (error) {
+                setError(
+                    error.response?.data?.mensaje ||
+                    'No se pudo cargar el perfil'
+                )
+            }
+        }
+
+        cargarPerfil()
+    }, [actualizarUsuario])
     
     return (
         <>
-
             <div className="relative rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1F4E5F 0%, #183D4A 60%, #112C36 100%)' }}>
                 <div className="absolute inset-0 opacity-10">
                     <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-white" style={{ transform: 'translate(30%, -30%)' }} />
@@ -24,17 +43,18 @@ const Profile = () => {
                 </div>
             </div>
 
-
-
-
                 <div className='flex justify-around gap-x-8 flex-wrap gap-y-8 md:flex-nowrap my-4'>
 
-                
+                {error && (
+                    <p role="alert" className="w-full text-red-600 text-sm">
+                        {error}
+                    </p>
+                )}
+
                 {/* Fomrulario perfil */}
                 <div className='w-full md:w-1/2'>
                     <FormProfile />
                 </div>
-
 
                 <div className='w-full md:w-1/2'>
 
@@ -45,7 +65,6 @@ const Profile = () => {
                 </div>
             </div>
         </>
-
     )
 }
 

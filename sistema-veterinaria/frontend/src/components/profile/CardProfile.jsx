@@ -1,5 +1,8 @@
 
+import useAuth from '../../hooks/useAuth'
+
 export const CardProfile = () => {
+    const { usuario } = useAuth()
 
 
     
@@ -24,30 +27,30 @@ export const CardProfile = () => {
 
             {/* Nombre del usuario */}
             <div className="self-start">
-                <b>Nombre:</b><p className="inline-block ml-3"></p>
+                <b>Nombre:</b><p className="inline-block ml-3">{usuario?.nombre ?? ''}</p>
             </div>
 
 
             {/* Apellido del usuario */}
             <div className="self-start">
-                <b>Apellido:</b><p className="inline-block ml-3"></p>
+                <b>Apellido:</b><p className="inline-block ml-3">{usuario?.apellido ?? ''}</p>
             </div >
 
 
             {/* Dirección del usuario */}
             <div className="self-start">
-                <b>Dirección:</b><p className="inline-block ml-3"></p>
+                <b>Dirección:</b><p className="inline-block ml-3">{usuario?.direccion ?? ''}</p>
             </div>
 
 
             {/* Teléfono del usuario */}
             <div className="self-start">
-                <b>Teléfono:</b><p className="inline-block ml-3"></p>
+                <b>Teléfono:</b><p className="inline-block ml-3">{usuario?.celular ?? ''}</p>
             </div>
 
             {/* Correo del usuario */}
             <div className="self-start">
-                <b>Correo:</b><p className="inline-block ml-3"></p>
+                <b>Correo:</b><p className="inline-block ml-3">{usuario?.correo ?? ''}</p>
             </div>
         </div>
     )

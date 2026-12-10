@@ -9,6 +9,10 @@ const useAuth = () => {
     (state) => state.establecerSesion
   );
 
+  const actualizarUsuario = useAuthStore(
+    (state) => state.actualizarUsuario
+  );
+
   const cerrarSesion = useAuthStore(
     (state) => state.cerrarSesion
   );
@@ -32,6 +36,7 @@ const useAuth = () => {
     token,
     autenticado: Boolean(token),
     login,
+    actualizarUsuario,
     logout: cerrarSesion
   };
 };

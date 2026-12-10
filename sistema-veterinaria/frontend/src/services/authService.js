@@ -11,13 +11,8 @@ export const iniciarSesion = async (credenciales) => {
     return respuesta.data;
 };
 
-export const obtenerPerfil = async (token) => {
-    const respuesta = await api.get("/auth/perfil", {
-        headers: {
-            authorization: `Bearer ${token}`
-        }
-    });
-
+export const obtenerPerfil = async () => {
+    const respuesta = await api.get("/auth/perfil");
     return respuesta.data;
 };
 
