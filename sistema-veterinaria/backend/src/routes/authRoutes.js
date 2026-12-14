@@ -22,9 +22,10 @@ const router = express.Router();
  *             required:
  *               - nombre
  *               - apellido
- *               - email
- *               - password
+ *               - direccion
  *               - celular
+ *               - correo
+ *               - password
  *             properties:
  *               nombre:
  *                 type: string
@@ -32,7 +33,13 @@ const router = express.Router();
  *               apellido:
  *                 type: string
  *                 example: Reyes
- *               email:
+ *               direccion:
+ *                 type: string
+ *                 example: Av. Principal 123
+ *               celular:
+ *                 type: string
+ *                 example: "0962232084"
+ *               correo:
  *                 type: string
  *                 format: email
  *                 example: alan@example.com
@@ -40,14 +47,15 @@ const router = express.Router();
  *                 type: string
  *                 format: password
  *                 example: Alan123
- *               celular:
- *                 type: string
- *                 example: "0962232084"
  *     responses:
  *       201:
  *         description: Usuario registrado correctamente
  *       400:
- *         description: Datos incorrectos o correo registrado
+ *         description: Datos incompletos o inválidos
+ *       409:
+ *         description: El correo ya está registrado
+ *       503:
+ *         description: Cuenta creada, pero no se pudo enviar el correo
  *       500:
  *         description: Error interno del servidor
  */
@@ -68,10 +76,10 @@ router.post("/register", registrarUsuario);
  *           schema:
  *             type: object
  *             required:
- *               - email
+ *               - correo
  *               - password
  *             properties:
- *               email:
+ *               correo:
  *                 type: string
  *                 format: email
  *                 example: ana@example.com

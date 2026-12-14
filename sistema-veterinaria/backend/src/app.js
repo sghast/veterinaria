@@ -1,11 +1,18 @@
 import express from "express";
 import cors from "cors";
+import { readFileSync } from "node:fs";
 import authRoutes from "./routes/authRoutes.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
 import swaggerUi from 'swagger-ui-express'
 import swaggerSpec from './config/swagger.js'
 
 const app = express();
+const swaggerJson = JSON.parse(
+  readFileSync(
+    new URL("./docs/swagger.json", import.meta.url),
+    "utf8"
+  )
+);
 
 //Permite solicitudes desde el frontend
 app.use(cors({
@@ -24,8 +31,14 @@ app.get("/", (req, res) => {
 
 app.use(
   "/api-docs",
-  swaggerUi.serve,
+  swaggerUi.serveFiles(swaggerSpec),
   swaggerUi.setup(swaggerSpec)
+);
+
+app.use(
+  "/api-docs-json",
+  swaggerUi.serveFiles(swaggerJson),
+  swaggerUi.setup(swaggerJson)
 );
 
 app.use("/api/auth", authRoutes);
