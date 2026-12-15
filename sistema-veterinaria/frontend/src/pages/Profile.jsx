@@ -7,7 +7,7 @@ import { obtenerPerfil } from '../services/authService'
 
 const Profile = () => {
     const [error, setError] = useState('')
-    const { actualizarUsuario } = useAuth()
+    const { usuario, actualizarUsuario } = useAuth()
 
     const fecha = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
 
@@ -53,7 +53,7 @@ const Profile = () => {
 
                 {/* Fomrulario perfil */}
                 <div className='w-full md:w-1/2'>
-                    <FormProfile />
+                    <FormProfile perfil={usuario} />
                 </div>
 
                 <div className='w-full md:w-1/2'>
