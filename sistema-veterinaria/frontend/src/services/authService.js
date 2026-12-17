@@ -23,3 +23,6 @@ export const confirmarCuenta = async (token) => {
   return respuesta.data;
 };
 
+export const actualizarPerfil = async (datos) => {
+    return (await api.patch('/auth/perfil', datos)).data;
+}
