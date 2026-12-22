@@ -5,6 +5,7 @@ import authRoutes from "./routes/authRoutes.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
 import swaggerUi from 'swagger-ui-express'
 import swaggerSpec from './config/swagger.js'
+import usuarioRoutes from './routes/usuarioRoutes.js'
 
 const app = express();
 const swaggerJson = JSON.parse(
@@ -42,6 +43,8 @@ app.use(
 );
 
 app.use("/api/auth", authRoutes);
+
+app.use('/api/usuarios', usuarioRoutes)
 
 app.use((req, res) => {
     res.status(404).json({
