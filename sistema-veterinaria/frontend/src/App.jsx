@@ -14,42 +14,56 @@ import Update from './pages/Update'
 import Chat from './pages/Chat'
 import Reset from './pages/Reset'
 import Panel from './pages/Panel'
-import ProtectedRoute from './routes/protectedRoute'
+import ProtectedRoute from './routes/ProtectedRoute'
+import RoleRoute from './routes/RoleRoute'
+import { Forbidden } from './pages/Forbidden'
+import Admin from './pages/Admin'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route index element={<Home />} />
-        <Route path='login' element={<Login />} />
-        <Route path='register' element={<Register />} />
-        <Route path='forgot/:id' element={<Forgot />} />
-        <Route path='confirm/:token' element={<Confirm />} />
-        <Route path='reset/:token' element={<Reset />} />
+    <>
+      <BrowserRouter>
+        <Routes>
+          {/* Rutas públicas originales */}
+          <Route index element={<Home/>}/>
+          <Route path='login' element={<Login/>}/>
+          <Route path='register' element={<Register/>}/>
+          <Route path='forgot/:id' element={<Forgot/>}/>
+          <Route path='confirm/:token' element={<Confirm/>}/>
+          <Route path='reset/:token' element={<Reset/>}/>
+          <Route path='*' element={<NotFound/>}/>
 
-        {/* Rutas protegidas del Dashboard (sin duplicar) */}
-        <Route
-          path='/dashboard'
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        >
-          <Route index element={<Panel />} />
-          <Route path='profile' element={<Profile />} />
-          <Route path='list' element={<List />} />
-          <Route path='details/:id' element={<Details />} />
-          <Route path='create' element={<Create />} />
-          <Route path='update/:id' element={<Update />} />
-          <Route path='chat' element={<Chat />} />
-        </Route>
+          {/* NUEVO 4: Ruta de acceso denegado */}
+          <Route path='forbidden' element={<Forbidden/>}/>
+          {/* Rutas protegidas por autenticación */}
+          <Route element={<ProtectedRoute/>}>
+            <Route path='/dashboard' element={<Dashboard/>}>
+              {/* Rutas compartidas por usuarios autenticados */}
+              <Route index element={<Panel/>}/>
+              <Route path='profile' element={<Profile/>}/>
+              <Route path='list' element={<List/>}/>
+              <Route path='details/:id' element={<Details/>}/>
+              <Route path='create' element={<Create/>}/>
+              <Route path='update/:id' element={<Update/>}/>
+              <Route path='chat' element={<Chat/>}/>
 
-        {/* La ruta comodín '*' siempre debe ir al final */}
-        <Route path='*' element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
+              {/* NUEVO 5: Rutas exclusivas del administrador */}
+
+              <Route
+                element={
+                  <RoleRoute
+                    rolesPermitidos={["administrador"]}
+                  />
+                }
+              >
+                <Route path='admin' element={<Admin/>}/>
+              </Route>
+            </Route>
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </>
   )
 }
 
-export default App
+export default App;
